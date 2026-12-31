@@ -1,0 +1,96 @@
+{
+ "GlobalSTD3": {
+  "tp": 45,
+  "fp": 525,
+  "fn": 46,
+  "precision": 0.0652,
+  "precision_raw": 0.0789,
+  "tnr": 0.826,
+  "recall": 0.4945,
+  "f0.5": 0.0789,
+  "alarm_precision": 0.1297,
+  "recall_anomalies_only": 0.4364
+ },
+ "GlobalSTD5": {
+  "tp": 25,
+  "fp": 4850,
+  "fn": 66,
+  "precision": 0.0046,
+  "precision_raw": 0.0051,
+  "tnr": 0.8985,
+  "recall": 0.2747,
+  "f0.5": 0.0057,
+  "alarm_precision": 0.2577,
+  "recall_anomalies_only": 0.3091
+ },
+ "GlobalSTD, k tuned on training": {
+  "tp": 29,
+  "fp": 4,
+  "fn": 62,
+  "precision": 0.7262,
+  "precision_raw": 0.8788,
+  "tnr": 0.8264,
+  "recall": 0.3187,
+  "f0.5": 0.5783,
+  "alarm_precision": 0.1213,
+  "recall_anomalies_only": 0.3455,
+  "k": 4
+ },
+ "Forecaster only, level tuned on training": {
+  "tp": 30,
+  "fp": 1,
+  "fn": 61,
+  "precision": 0.9677,
+  "precision_raw": 0.9677,
+  "tnr": 1.0,
+  "recall": 0.3297,
+  "f0.5": 0.6977,
+  "alarm_precision": 0.2941,
+  "recall_anomalies_only": 0.2364,
+  "k": 2.5
+ },
+ "Forecaster only, sensitive (stage-1 alarms)": {
+  "tp": 72,
+  "fp": 20928,
+  "fn": 19,
+  "precision": 0.0033,
+  "precision_raw": 0.0034,
+  "tnr": 0.9577,
+  "recall": 0.7912,
+  "f0.5": 0.0041,
+  "alarm_precision": 0.0242,
+  "recall_anomalies_only": 0.7273
+ },
+ "Learned alarm filter (all past alarms reviewed)": {
+  "precision": 0.0219,
+  "recall": 0.5385,
+  "f0.5": 0.0272,
+  "fp": 2112.0,
+  "tp": 49.0,
+  "recall_anomalies_only": 0.4727
+ },
+ "Learned alarm filter (100 alarms reviewed, mean of 10)": {
+  "precision": 0.0795,
+  "recall": 0.1396,
+  "f0.5": 0.0831,
+  "fp": 165.6,
+  "tp": 12.7,
+  "recall_anomalies_only": 0.0745
+ },
+ "_meta": {
+  "grid": "2 minutes",
+  "train": "2000-01 to 2006-12",
+  "test": "2007-01 to 2013-12",
+  "test_events": 91,
+  "test_anomalies": 55,
+  "stage1_alarms_train": 13790,
+  "stage1_alarms_test": 14076,
+  "paper_full_set_best": {
+   "method": "Telemanom-ESA-Pruned",
+   "precision": 0.05,
+   "recall": 0.87,
+   "f0.5": 0.061,
+   "note": "30-second grid, official scorer; not directly comparable"
+  }
+ }
+}

@@ -1,0 +1,8 @@
+,tp,fp,fn,precision,precision_raw,tnr,recall,f0.5,alarm_precision,recall_anomalies_only,k
+GlobalSTD3,45.0,525.0,46.0,0.0652,0.0789,0.826,0.4945,0.0789,0.1297,0.4364,
+GlobalSTD5,25.0,4850.0,66.0,0.0046,0.0051,0.8985,0.2747,0.0057,0.2577,0.3091,
+"GlobalSTD, k tuned on training",29.0,4.0,62.0,0.7262,0.8788,0.8264,0.3187,0.5783,0.1213,0.3455,4.0
+"Forecaster only, level tuned on training",30.0,1.0,61.0,0.9677,0.9677,1.0,0.3297,0.6977,0.2941,0.2364,2.5
+"Forecaster only, sensitive (stage-1 alarms)",72.0,20928.0,19.0,0.0033,0.0034,0.9577,0.7912,0.0041,0.0242,0.7273,
+Learned alarm filter (all past alarms reviewed),49.0,2112.0,,0.0219,,,0.5385,0.0272,,0.4727,
+"Learned alarm filter (100 alarms reviewed, mean of 10)",12.7,165.6,,0.0795,,,0.1396,0.0831,,0.0745,

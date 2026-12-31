@@ -1,0 +1,17 @@
+{
+ "log_dur": 0.0058,
+ "peak": 0.0055,
+ "mean": -0.0024,
+ "n_channels": 0.0035,
+ "n_subsystems": 0.002,
+ "n_groups": 0.0,
+ "multi_frac": -0.0001,
+ "tc_near": -0.0011,
+ "tc_prio": 0.0174,
+ "log_since_tc": -0.0007,
+ "out_of_range": 0.0462,
+ "step": 0.0013,
+ "spike": 0.0069,
+ "persist": 0.0058,
+ "peak_sub": 0.0047
+}
