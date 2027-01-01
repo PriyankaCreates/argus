@@ -56,6 +56,44 @@ alarms back is the open problem this repository leaves.
 
 ![label budget](figures/label_budget.png)
 
+## Can it catch more events?
+
+The low false-alarm setting catches 30 of 91 events. I tried two ways to
+trade a few more false alarms for more catches, both chosen on the training
+years only and scored once on the test years:
+
+- **One lower alarm level.** The lowest level whose out-of-sample false
+  alarms on the training years stay within a budget of 1, 2, 4 or 8 a year.
+- **A separate level for each channel group.** Starting from that level, each
+  of the 13 groups may move its own level up, down or off, one change at a
+  time, as long as it catches more training events within the same budget.
+
+| Option (test years, 2007 to 2013) | Events caught (of 91) | False alarms (7 years) | Per year | Real anomalies caught (of 55) |
+|---|---:|---:|---:|---:|
+| Current: one level at 2.5 | 30 | 1 | 0.14 | 13 |
+| One level at 1.95 (budget 1, 2 or 4 a year) | 32 | 9 | 1.3 | 14 |
+| One level at 1.85 (budget 8 a year) | 33 | 23 | 3.3 | 15 |
+| Own level per group (budget 1, 2 or 4 a year) | 31 | 10 | 1.4 | 14 |
+| Own level per group (budget 8 a year) | 31 | 9 | 1.3 | 14 |
+
+What this shows:
+
+1. **Lowering the level buys very little.** Going from 2.5 to 1.95 catches two
+   more events for eight more false alarms. Below about 1.7 the caught events
+   barely move while false alarms climb into the hundreds; catching 53 events
+   takes 3,401 false alarms (`results/mission1/recall_level_sweep.csv`).
+2. **Per-group levels overfit.** On the training years they looked better
+   than one level (67 events and 2 false alarms, against 65 and 5), but on the
+   test years they caught fewer events. Thirteen levels fitted to the same
+   training events learn the past, not the future.
+3. **Most missed events are not just under the line.** Even at level 1.0,
+   where the forecaster raises over 20,000 alarms, 19 test events are never
+   touched. More recall needs a different signal, such as the min and max of
+   each bin or expected telecommand effects, not a lower threshold.
+
+So the current setting stays the recommended one. Reproduce with
+`make recall` after `make stage1`.
+
 ## How it works
 
 **Stage 1, forecaster.** Each of the 58 monitored channels is predicted from
@@ -132,8 +170,8 @@ file cannot run code.
 ## What's next
 
 - Run the same pipeline on Missions 2 and 3.
-- Raise recall: per-channel alarm levels, and using telecommands to expect
-  commanded changes instead of flagging them.
+- Raise recall with new signals (bin min and max, telecommands to expect
+  commanded changes), since lower or per-group alarm levels did not help.
 - Measure the forecaster's cost on a microcontroller-class CPU.
 
 ## Data and credit

@@ -4,7 +4,7 @@ CACHE ?= cache/mission1
 RES   ?= results/mission1
 FIGS  ?= figures
 
-.PHONY: test data prepare stage1 triage figures all
+.PHONY: test data prepare stage1 triage recall figures all
 
 test:
 	python -m pytest -q
@@ -24,7 +24,10 @@ triage:
 	ARGUS_SCORES=S_nodrift.npy ARGUS_BUDGETS=all python scripts/run_triage.py $(CACHE) $(CACHE)/no_drift
 	cp $(CACHE)/no_drift/key_numbers.json $(RES)/ablation_no_drift_key_numbers.json
 
+recall:
+	python scripts/run_recall.py $(CACHE) $(RES)
+
 figures:
 	python scripts/make_figures.py $(CACHE) $(RES) $(FIGS)
 
-all: prepare stage1 triage figures
+all: prepare stage1 triage recall figures
