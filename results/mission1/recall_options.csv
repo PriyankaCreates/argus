@@ -1,0 +1,10 @@
+option,budget_per_year,train_events_caught,train_false_alarms,events_caught,events,false_alarms,false_alarms_per_year,anomalies_caught,anomalies,precision,recall,f0.5
+"Current: one level, tuned for F0.5 (2.5)",,63,3,30,91,1,0.14,13,55,0.9677,0.3297,0.6977
+"One level, at most 1 false alarm a year in training (1.95)",1.0,65,5,32,91,9,1.29,14,55,0.7804,0.3516,0.6274
+"Own level per group, at most 1 false alarm a year in training",1.0,67,2,31,91,10,1.43,14,55,0.756,0.3407,0.6078
+"One level, at most 2 false alarms a year in training (1.95)",2.0,65,5,32,91,9,1.29,14,55,0.7804,0.3516,0.6274
+"Own level per group, at most 2 false alarms a year in training",2.0,67,2,31,91,10,1.43,14,55,0.756,0.3407,0.6078
+"One level, at most 4 false alarms a year in training (1.95)",4.0,65,5,32,91,9,1.29,14,55,0.7804,0.3516,0.6274
+"Own level per group, at most 4 false alarms a year in training",4.0,67,2,31,91,10,1.43,14,55,0.756,0.3407,0.6078
+"One level, at most 8 false alarms a year in training (1.85)",8.0,65,52,33,91,23,3.29,15,55,0.5892,0.3626,0.5237
+"Own level per group, at most 8 false alarms a year in training",8.0,67,2,31,91,9,1.29,14,55,0.7749,0.3407,0.6175
